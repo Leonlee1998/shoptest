@@ -1,0 +1,3 @@
+{"sessionId":"af1311","location":"app/layout.tsx:module-init","message":"layout module loaded","data":{"initTime":1772967632900},"timestamp":1772967632900,"hypothesisId":"A"}
+{"sessionId":"af1311","location":"app/layout.tsx:RootLayout","message":"RootLayout render called","data":{"msSinceInit":8},"timestamp":1772967632908,"hypothesisId":"A"}
+{"sessionId":"af1311","location":"app/layout.tsx:RootLayout","message":"RootLayout render called","data":{"msSinceInit":222},"timestamp":1772967633122,"hypothesisId":"A"}

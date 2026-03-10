@@ -1,0 +1,13 @@
+services/search.ts(244,14): error TS2339: Property 'found' does not exist on type 'never'.
+services/search.ts(245,13): error TS2339: Property 'hits' does not exist on type 'never'.
+services/search.ts(245,24): error TS7006: Parameter 'h' implicitly has an 'any' type.
+services/storage.ts(4,38): error TS2345: Argument of type '[{ region: string; endpoint: string; credentials: { accessKeyId: string | undefined; secretAccessKey: string | undefined; }; }]' is not assignable to parameter of type '[] | [S3ClientConfig]'.
+  Type '[{ region: string; endpoint: string; credentials: { accessKeyId: string | undefined; secretAccessKey: string | undefined; }; }]' is not assignable to type '[S3ClientConfig]'.
+    Type '{ region: string; endpoint: string; credentials: { accessKeyId: string | undefined; secretAccessKey: string | undefined; }; }' is not assignable to type 'S3ClientConfig'.
+      Type '{ region: string; endpoint: string; credentials: { accessKeyId: string | undefined; secretAccessKey: string | undefined; }; }' is not assignable to type 'HttpAuthSchemeInputConfig'.
+        Types of property 'credentials' are incompatible.
+          Type '{ accessKeyId: string | undefined; secretAccessKey: string | undefined; }' is not assignable to type 'AwsCredentialIdentity | AwsCredentialIdentityProvider | undefined'.
+            Type '{ accessKeyId: string | undefined; secretAccessKey: string | undefined; }' is not assignable to type 'AwsCredentialIdentity'.
+              Types of property 'accessKeyId' are incompatible.
+                Type 'string | undefined' is not assignable to type 'string'.
+                  Type 'undefined' is not assignable to type 'string'.

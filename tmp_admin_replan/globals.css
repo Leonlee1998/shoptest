@@ -1,0 +1,75 @@
+/**
+ * app/admin/globals.css
+ *
+ * Design tokens as CSS custom properties.
+ * Import this once at the root layout.
+ */
+
+:root {
+  --primary:     #4A6CF7;
+  --primary-h:   #3D5CE8;
+  --primary-bg:  #EEF2FF;
+
+  --success:     #22C55E;
+  --success-bg:  #F0FDF4;
+  --warning:     #F59E0B;
+  --warning-bg:  #FFFBEB;
+  --danger:      #EF4444;
+  --danger-bg:   #FEF2F2;
+  --info:        #3B82F6;
+  --purple:      #8B5CF6;
+  --teal:        #14B8A6;
+  --orange:      #F97316;
+
+  --sidebar:     #F8F9FC;
+  --sidebar-w:   220px;
+  --topbar-h:    52px;
+
+  --bg:          #F1F3F8;
+  --card:        #ffffff;
+  --border:      #E4E7EF;
+  --border-l:    #F0F2F8;
+
+  --text:        #1A2035;
+  --text2:       #4A5270;
+  --text3:       #8A93B2;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D1D5E0; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9CA3B4; }
+
+/* Sidebar active left border */
+.sb-item-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  background: var(--primary);
+  border-radius: 0 2px 2px 0;
+}

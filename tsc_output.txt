@@ -1,0 +1,147 @@
+app/(storefront)/account/page.tsx(155,7): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(input: string | Request | URL, init?: RequestInit | undefined): Promise<Response>', gave the following error.
+    Type '{ Authorization: string; "Content-Type": string; } | { Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'HeadersInit | undefined'.
+      Type '{ Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'HeadersInit | undefined'.
+        Type '{ Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'Record<string, string>'.
+          Property 'Authorization' is incompatible with index signature.
+            Type 'undefined' is not assignable to type 'string'.
+  Overload 2 of 2, '(input: URL | RequestInfo, init?: RequestInit | undefined): Promise<Response>', gave the following error.
+    Type '{ Authorization: string; "Content-Type": string; } | { Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'HeadersInit | undefined'.
+      Type '{ Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'HeadersInit | undefined'.
+        Type '{ Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'Record<string, string>'.
+          Property 'Authorization' is incompatible with index signature.
+            Type 'undefined' is not assignable to type 'string'.
+app/(storefront)/account/page.tsx(175,7): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(input: string | Request | URL, init?: RequestInit | undefined): Promise<Response>', gave the following error.
+    Type '{ Authorization: string; "Content-Type": string; } | { Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'HeadersInit | undefined'.
+      Type '{ Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'HeadersInit | undefined'.
+        Type '{ Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'Record<string, string>'.
+          Property 'Authorization' is incompatible with index signature.
+            Type 'undefined' is not assignable to type 'string'.
+  Overload 2 of 2, '(input: URL | RequestInfo, init?: RequestInit | undefined): Promise<Response>', gave the following error.
+    Type '{ Authorization: string; "Content-Type": string; } | { Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'HeadersInit | undefined'.
+      Type '{ Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'HeadersInit | undefined'.
+        Type '{ Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'Record<string, string>'.
+          Property 'Authorization' is incompatible with index signature.
+            Type 'undefined' is not assignable to type 'string'.
+app/(storefront)/account/page.tsx(195,7): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(input: string | Request | URL, init?: RequestInit | undefined): Promise<Response>', gave the following error.
+    Type '{ Authorization: string; "Content-Type": string; } | { Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'HeadersInit | undefined'.
+      Type '{ Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'HeadersInit | undefined'.
+        Type '{ Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'Record<string, string>'.
+          Property 'Authorization' is incompatible with index signature.
+            Type 'undefined' is not assignable to type 'string'.
+  Overload 2 of 2, '(input: URL | RequestInfo, init?: RequestInit | undefined): Promise<Response>', gave the following error.
+    Type '{ Authorization: string; "Content-Type": string; } | { Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'HeadersInit | undefined'.
+      Type '{ Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'HeadersInit | undefined'.
+        Type '{ Authorization?: undefined; "Content-Type": string; }' is not assignable to type 'Record<string, string>'.
+          Property 'Authorization' is incompatible with index signature.
+            Type 'undefined' is not assignable to type 'string'.
+app/(storefront)/account/page.tsx(230,81): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(input: string | Request | URL, init?: RequestInit | undefined): Promise<Response>', gave the following error.
+    Type '{ Authorization: string; } | { Authorization?: undefined; }' is not assignable to type 'HeadersInit | undefined'.
+      Type '{ Authorization?: undefined; }' is not assignable to type 'HeadersInit | undefined'.
+        Type '{ Authorization?: undefined; }' is not assignable to type 'Record<string, string>'.
+          Property 'Authorization' is incompatible with index signature.
+            Type 'undefined' is not assignable to type 'string'.
+  Overload 2 of 2, '(input: URL | RequestInfo, init?: RequestInit | undefined): Promise<Response>', gave the following error.
+    Type '{ Authorization: string; } | { Authorization?: undefined; }' is not assignable to type 'HeadersInit | undefined'.
+      Type '{ Authorization?: undefined; }' is not assignable to type 'HeadersInit | undefined'.
+        Type '{ Authorization?: undefined; }' is not assignable to type 'Record<string, string>'.
+          Property 'Authorization' is incompatible with index signature.
+            Type 'undefined' is not assignable to type 'string'.
+app/api/admin/marketing/promotions/[id]/route.ts(85,49): error TS2345: Argument of type '{ maxDiscountCents: number | undefined; minOrderCents: number | undefined; minQuantity: number | undefined; startsAt: Date | undefined; expiresAt: Date | undefined; ... 11 more ...; productIds?: string[] | undefined; }' is not assignable to parameter of type 'Partial<CreatePromotionData>'.
+  Types of property 'description' are incompatible.
+    Type 'string | null | undefined' is not assignable to type 'string | undefined'.
+      Type 'null' is not assignable to type 'string | undefined'.
+app/api/payment/webhook/route.ts(51,13): error TS2352: Conversion of type 'Promise<Event>' to type 'Event' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+components/admin/dataProvider.ts(41,9): error TS2322: Type '<RecordType extends RaRecord = any>(resource: string, params: GetListParams) => Promise<{ data: Record<string, unknown>[]; total: number; }>' is not assignable to type '<RecordType extends RaRecord = any>(resource: string, params: GetListParams & QueryFunctionContext) => Promise<GetListResult<RecordType>>'.
+  Type 'Promise<{ data: Record<string, unknown>[]; total: number; }>' is not assignable to type 'Promise<GetListResult<RecordType>>'.
+    Type '{ data: Record<string, unknown>[]; total: number; }' is not assignable to type 'GetListResult<RecordType>'.
+      Types of property 'data' are incompatible.
+        Type 'Record<string, unknown>[]' is not assignable to type 'RecordType[]'.
+          Type 'Record<string, unknown>' is not assignable to type 'RecordType'.
+            'RecordType' could be instantiated with an arbitrary type which could be unrelated to 'Record<string, unknown>'.
+components/admin/dataProvider.ts(63,9): error TS2322: Type '<RecordType extends RaRecord = any>(resource: string, params: GetOneParams<any>) => Promise<{ data: Record<string, unknown>; }>' is not assignable to type '<RecordType extends RaRecord = any>(resource: string, params: GetOneParams<RecordType> & QueryFunctionContext) => Promise<GetOneResult<RecordType>>'.
+  Type 'Promise<{ data: Record<string, unknown>; }>' is not assignable to type 'Promise<GetOneResult<RecordType>>'.
+    Type '{ data: Record<string, unknown>; }' is not assignable to type 'GetOneResult<RecordType>'.
+      Types of property 'data' are incompatible.
+        Type 'Record<string, unknown>' is not assignable to type 'RecordType'.
+          'RecordType' could be instantiated with an arbitrary type which could be unrelated to 'Record<string, unknown>'.
+components/admin/dataProvider.ts(72,9): error TS2322: Type '<RecordType extends RaRecord = any>(resource: string, params: { ids: (string | number)[]; }) => Promise<{ data: Record<string, unknown>[]; }>' is not assignable to type '<RecordType extends RaRecord = any>(resource: string, params: GetManyParams<RecordType> & QueryFunctionContext) => Promise<GetManyResult<RecordType>>'.
+  Type 'Promise<{ data: Record<string, unknown>[]; }>' is not assignable to type 'Promise<GetManyResult<RecordType>>'.
+    Type '{ data: Record<string, unknown>[]; }' is not assignable to type 'GetManyResult<RecordType>'.
+      Types of property 'data' are incompatible.
+        Type 'Record<string, unknown>[]' is not assignable to type 'RecordType[]'.
+          Type 'Record<string, unknown>' is not assignable to type 'RecordType'.
+            'RecordType' could be instantiated with an arbitrary type which could be unrelated to 'Record<string, unknown>'.
+components/admin/dataProvider.ts(84,9): error TS2322: Type '<RecordType extends RaRecord = any>(resource: string, params: GetListParams & { target: string; id: string | number; }) => Promise<{ data: Record<string, unknown>[]; total: any; }>' is not assignable to type '<RecordType extends RaRecord = any>(resource: string, params: GetManyReferenceParams & QueryFunctionContext) => Promise<GetManyReferenceResult<RecordType>>'.
+  Type 'Promise<{ data: Record<string, unknown>[]; total: any; }>' is not assignable to type 'Promise<GetManyReferenceResult<RecordType>>'.
+    Type '{ data: Record<string, unknown>[]; total: any; }' is not assignable to type 'GetManyReferenceResult<RecordType>'.
+      Types of property 'data' are incompatible.
+        Type 'Record<string, unknown>[]' is not assignable to type 'RecordType[]'.
+          Type 'Record<string, unknown>' is not assignable to type 'RecordType'.
+            'RecordType' could be instantiated with an arbitrary type which could be unrelated to 'Record<string, unknown>'.
+components/admin/dataProvider.ts(100,9): error TS2322: Type '<RecordType extends Omit<RaRecord, "id"> = any, ResultRecordType extends RaRecord = RecordType & { id: Identifier; }>(resource: string, params: CreateParams<any>) => Promise<{ data: Record<string, unknown>; }>' is not assignable to type '<RecordType extends Omit<RaRecord, "id"> = any, ResultRecordType extends RaRecord = RecordType & { id: Identifier; }>(resource: string, params: CreateParams<any>) => Promise<CreateResult<ResultRecordType>>'.
+  Type 'Promise<{ data: Record<string, unknown>; }>' is not assignable to type 'Promise<CreateResult<ResultRecordType>>'.
+    Type '{ data: Record<string, unknown>; }' is not assignable to type 'CreateResult<ResultRecordType>'.
+      Types of property 'data' are incompatible.
+        Type 'Record<string, unknown>' is not assignable to type 'ResultRecordType'.
+          'ResultRecordType' could be instantiated with an arbitrary type which could be unrelated to 'Record<string, unknown>'.
+components/admin/dataProvider.ts(107,9): error TS2322: Type '<RecordType extends RaRecord = any>(resource: string, params: UpdateParams<any>) => Promise<{ data: Record<string, unknown>; }>' is not assignable to type '<RecordType extends RaRecord = any>(resource: string, params: UpdateParams<any>) => Promise<UpdateResult<RecordType>>'.
+  Type 'Promise<{ data: Record<string, unknown>; }>' is not assignable to type 'Promise<UpdateResult<RecordType>>'.
+    Type '{ data: Record<string, unknown>; }' is not assignable to type 'UpdateResult<RecordType>'.
+      Types of property 'data' are incompatible.
+        Type 'Record<string, unknown>' is not assignable to type 'RecordType'.
+          'RecordType' could be instantiated with an arbitrary type which could be unrelated to 'Record<string, unknown>'.
+components/admin/dataProvider.ts(126,9): error TS2322: Type '<RecordType extends RaRecord = any>(resource: string, params: DeleteParams<any>) => Promise<{ data: Record<string, unknown>; }>' is not assignable to type '<RecordType extends RaRecord = any>(resource: string, params: DeleteParams<RecordType>) => Promise<DeleteResult<RecordType>>'.
+  Type 'Promise<{ data: Record<string, unknown>; }>' is not assignable to type 'Promise<DeleteResult<RecordType>>'.
+    Type '{ data: Record<string, unknown>; }' is not assignable to type 'DeleteResult<RecordType>'.
+      Types of property 'data' are incompatible.
+        Type 'Record<string, unknown>' is not assignable to type 'RecordType'.
+          'RecordType' could be instantiated with an arbitrary type which could be unrelated to 'Record<string, unknown>'.
+components/admin/resources/OrderResource.tsx(89,9): error TS2322: Type '{ label: string; status: string; icon: Element; color: string; }[]' is not assignable to type '{ label: string; status: string; icon: ReactNode; color: "error" | "info" | "success" | "primary"; }[]'.
+  Type '{ label: string; status: string; icon: JSX.Element; color: string; }' is not assignable to type '{ label: string; status: string; icon: ReactNode; color: "error" | "info" | "success" | "primary"; }'.
+    Types of property 'color' are incompatible.
+      Type 'string' is not assignable to type '"error" | "info" | "success" | "primary"'.
+lib/auth.ts(81,31): error TS2339: Property 'emailVerified' does not exist on type 'User'.
+lib/jwt.ts(11,14): error TS2769: No overload matches this call.
+  Overload 1 of 5, '(payload: string | object | Buffer<ArrayBufferLike>, secretOrPrivateKey: null, options?: (SignOptions & { algorithm: "none"; }) | undefined): string', gave the following error.
+    Argument of type 'string' is not assignable to parameter of type 'null'.
+  Overload 2 of 5, '(payload: string | object | Buffer<ArrayBufferLike>, secretOrPrivateKey: Buffer<ArrayBufferLike> | Secret | PrivateKeyInput | JsonWebKeyInput, options?: SignOptions | undefined): string', gave the following error.
+    Type 'string' is not assignable to type 'number | StringValue | undefined'.
+  Overload 3 of 5, '(payload: string | object | Buffer<ArrayBufferLike>, secretOrPrivateKey: Buffer<ArrayBufferLike> | Secret | PrivateKeyInput | JsonWebKeyInput, callback: SignCallback): void', gave the following error.
+    Object literal may only specify known properties, and 'expiresIn' does not exist in type 'SignCallback'.
+services/marketing.ts(394,9): error TS2322: Type '{ type: PromotionRuleType; params: Record<string, unknown>; }[]' is not assignable to type '(Without<PromotionRuleCreateWithoutPromotionInput, PromotionRuleUncheckedCreateWithoutPromotionInput> & PromotionRuleUncheckedCreateWithoutPromotionInput) | (Without<...> & PromotionRuleCreateWithoutPromotionInput) | PromotionRuleCreateWithoutPromotionInput[] | PromotionRuleUncheckedCreateWithoutPromotionInput[] | u...'.
+  Type '{ type: PromotionRuleType; params: Record<string, unknown>; }[]' is not assignable to type 'PromotionRuleCreateWithoutPromotionInput[]'.
+    Type '{ type: $Enums.PromotionRuleType; params: Record<string, unknown>; }' is not assignable to type 'PromotionRuleCreateWithoutPromotionInput'.
+      Types of property 'params' are incompatible.
+        Type 'Record<string, unknown>' is not assignable to type 'JsonNull | InputJsonValue'.
+          Type 'Record<string, unknown>' is missing the following properties from type 'readonly (InputJsonValue | null)[]': length, concat, join, slice, and 26 more.
+services/marketing.ts(421,7): error TS2322: Type '{ products?: { create: { productId: string; }[]; } | undefined; rules?: { create: { type: $Enums.PromotionRuleType; params: Record<string, unknown>; }[]; } | undefined; sortOrder?: number | undefined; ... 13 more ...; type?: $Enums.PromotionType | undefined; }' is not assignable to type '(Without<PromotionUpdateInput, PromotionUncheckedUpdateInput> & PromotionUncheckedUpdateInput) | (Without<...> & PromotionUpdateInput)'.
+  Type '{ products?: { create: { productId: string; }[]; } | undefined; rules?: { create: { type: $Enums.PromotionRuleType; params: Record<string, unknown>; }[]; } | undefined; sortOrder?: number | undefined; ... 13 more ...; type?: $Enums.PromotionType | undefined; }' is not assignable to type 'Without<PromotionUncheckedUpdateInput, PromotionUpdateInput> & PromotionUpdateInput'.
+    Type '{ products?: { create: { productId: string; }[]; } | undefined; rules?: { create: { type: $Enums.PromotionRuleType; params: Record<string, unknown>; }[]; } | undefined; sortOrder?: number | undefined; ... 13 more ...; type?: $Enums.PromotionType | undefined; }' is not assignable to type 'PromotionUpdateInput'.
+      Types of property 'rules' are incompatible.
+        Type '{ create: { type: PromotionRuleType; params: Record<string, unknown>; }[]; } | undefined' is not assignable to type 'PromotionRuleUpdateManyWithoutPromotionNestedInput | undefined'.
+          Type '{ create: { type: $Enums.PromotionRuleType; params: Record<string, unknown>; }[]; }' is not assignable to type 'PromotionRuleUpdateManyWithoutPromotionNestedInput'.
+            Types of property 'create' are incompatible.
+              Type '{ type: PromotionRuleType; params: Record<string, unknown>; }[]' is not assignable to type '(Without<PromotionRuleCreateWithoutPromotionInput, PromotionRuleUncheckedCreateWithoutPromotionInput> & PromotionRuleUncheckedCreateWithoutPromotionInput) | (Without<...> & PromotionRuleCreateWithoutPromotionInput) | PromotionRuleCreateWithoutPromotionInput[] | PromotionRuleUncheckedCreateWithoutPromotionInput[] | u...'.
+                Type '{ type: PromotionRuleType; params: Record<string, unknown>; }[]' is not assignable to type 'PromotionRuleCreateWithoutPromotionInput[]'.
+                  Type '{ type: $Enums.PromotionRuleType; params: Record<string, unknown>; }' is not assignable to type 'PromotionRuleCreateWithoutPromotionInput'.
+                    Types of property 'params' are incompatible.
+                      Type 'Record<string, unknown>' is not assignable to type 'JsonNull | InputJsonValue'.
+                        Type 'Record<string, unknown>' is missing the following properties from type 'readonly (InputJsonValue | null)[]': length, concat, join, slice, and 26 more.
+services/payment.ts(392,16): error TS2783: 'action' is specified more than once, so this usage will be overwritten.
+services/search.ts(244,14): error TS2339: Property 'found' does not exist on type 'never'.
+services/search.ts(245,13): error TS2339: Property 'hits' does not exist on type 'never'.
+services/search.ts(245,24): error TS7006: Parameter 'h' implicitly has an 'any' type.
+services/storage.ts(4,38): error TS2345: Argument of type '[{ region: string; endpoint: string; credentials: { accessKeyId: string | undefined; secretAccessKey: string | undefined; }; }]' is not assignable to parameter of type '[] | [S3ClientConfig]'.
+  Type '[{ region: string; endpoint: string; credentials: { accessKeyId: string | undefined; secretAccessKey: string | undefined; }; }]' is not assignable to type '[S3ClientConfig]'.
+    Type '{ region: string; endpoint: string; credentials: { accessKeyId: string | undefined; secretAccessKey: string | undefined; }; }' is not assignable to type 'S3ClientConfig'.
+      Type '{ region: string; endpoint: string; credentials: { accessKeyId: string | undefined; secretAccessKey: string | undefined; }; }' is not assignable to type 'HttpAuthSchemeInputConfig'.
+        Types of property 'credentials' are incompatible.
+          Type '{ accessKeyId: string | undefined; secretAccessKey: string | undefined; }' is not assignable to type 'AwsCredentialIdentity | AwsCredentialIdentityProvider | undefined'.
+            Type '{ accessKeyId: string | undefined; secretAccessKey: string | undefined; }' is not assignable to type 'AwsCredentialIdentity'.
+              Types of property 'accessKeyId' are incompatible.
+                Type 'string | undefined' is not assignable to type 'string'.
+                  Type 'undefined' is not assignable to type 'string'.

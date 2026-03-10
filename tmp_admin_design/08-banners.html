@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>橫幅 Banner | ShopAdmin</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#4A6CF7;--primary-h:#3D5CE8;--primary-bg:#EEF2FF;
+  --success:#22C55E;--success-bg:#F0FDF4;
+  --warning:#F59E0B;--warning-bg:#FFFBEB;
+  --danger:#EF4444;--danger-bg:#FEF2F2;
+  --info:#3B82F6;--purple:#8B5CF6;--orange:#F97316;--teal:#14B8A6;
+  --sidebar:#F8F9FC;--sidebar-w:220px;--topbar-h:52px;
+  --bg:#F1F3F8;--card:#fff;
+  --border:#E4E7EF;--border-l:#F0F2F8;
+  --text:#1A2035;--text2:#4A5270;--text3:#8A93B2;
+  --shadow-sm:0 1px 4px rgba(74,108,247,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow:0 2px 12px rgba(74,108,247,.08);
+  --shadow-md:0 4px 24px rgba(74,108,247,.12);
+  --r:8px;--rsm:6px;--rlg:12px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans TC','Inter',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+.admin-layout{display:grid;grid-template-columns:var(--sidebar-w) 1fr;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sb-logo{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.sb-logo-icon{width:34px;height:34px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.sb-logo-icon svg{width:18px;height:18px}
+.sb-logo-text{font-weight:700;font-size:15px;color:var(--text)}
+.sb-logo-sub{font-size:11px;color:var(--text3)}
+.sb-body{flex:1;padding:10px 0;overflow-y:auto}
+.sb-group{padding:14px 18px 4px;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:1.2px}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 18px;margin:1px 8px;border-radius:var(--rsm);font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;transition:all .15s;text-decoration:none;position:relative}
+.sb-item:hover{background:var(--primary-bg);color:var(--primary)}
+.sb-item.active{background:var(--primary-bg);color:var(--primary);font-weight:700}
+.sb-item.active::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:3px;background:var(--primary);border-radius:0 2px 2px 0}
+.sb-item svg{width:17px;height:17px;flex-shrink:0;opacity:.7}
+.sb-item.active svg{opacity:1}
+.sb-badge{margin-left:auto;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;background:var(--danger);color:#fff}
+.sb-footer{padding:12px 18px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.sb-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--purple));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.sb-uname{font-size:13px;font-weight:600;color:var(--text)}
+.sb-urole{font-size:11px;color:var(--text3)}
+
+/* TOPBAR */
+.main-area{display:flex;flex-direction:column;min-height:100vh}
+.topbar{height:var(--topbar-h);background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:12px;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm)}
+.topbar-trial{background:linear-gradient(90deg,var(--primary),#6C8BFA);color:#fff;font-size:12px;font-weight:500;padding:5px 14px;border-radius:20px;display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.topbar-trial b{font-weight:700}
+.topbar-divider{width:1px;height:20px;background:var(--border)}
+.topbar-btn{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:var(--rsm);font-size:12px;font-weight:500;color:var(--text2);background:#fff;border:1px solid var(--border);cursor:pointer;transition:all .15s;white-space:nowrap;font-family:inherit}
+.topbar-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-bg)}
+.topbar-btn svg{width:14px;height:14px}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.topbar-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);background:#fff;cursor:pointer;transition:all .15s;position:relative}
+.topbar-icon:hover{border-color:var(--primary);background:var(--primary-bg)}
+.topbar-icon svg{width:15px;height:15px}
+.notif-dot{position:absolute;top:5px;right:5px;width:7px;height:7px;background:var(--danger);border-radius:50%;border:2px solid #fff}
+.topbar-user{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:12px;font-weight:600;color:var(--text)}
+.topbar-user svg{width:12px;height:12px}
+
+/* CONTENT */
+.content{flex:1;padding:24px}
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.page-title{font-size:20px;font-weight:700;color:var(--text)}
+.page-sub{font-size:13px;color:var(--text3);margin-top:3px}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text3);margin-bottom:6px}
+.breadcrumb svg{width:12px;height:12px}
+.breadcrumb .cur{color:var(--text);font-weight:500}
+
+/* CARD */
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--rlg);padding:20px;box-shadow:var(--shadow-sm)}
+.card-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px}
+.card-sub{font-size:12px;color:var(--text3)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+
+/* TABLE */
+.tbl-wrap{background:#fff;border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.tbl-head{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:#fff;flex-wrap:wrap;gap:10px}
+.tbl-head-title{font-size:15px;font-weight:700;color:var(--text)}
+.tbl-head-sub{font-size:12px;color:var(--text3);margin-top:2px}
+.tbl-toolbar{padding:10px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:#fff;flex-wrap:wrap}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:var(--rsm);padding:7px 12px;min-width:220px}
+.search-box input{border:none;background:transparent;outline:none;font-size:12px;color:var(--text);width:100%;font-family:inherit}
+.search-box svg{width:13px;height:13px;flex-shrink:0}
+.flt{background:#fff;border:1px solid var(--border);border-radius:var(--rsm);padding:7px 10px;font-size:12px;color:var(--text2);outline:none;cursor:pointer;font-family:inherit}
+.tbl-count{margin-left:auto;font-size:12px;color:var(--text3)}
+table{width:100%;border-collapse:collapse}
+thead th{padding:10px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--text3);background:var(--sidebar);border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+tbody td{padding:12px 16px;border-bottom:1px solid var(--border-l);font-size:13px;vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#FAFBFF}
+.chk{width:16px;height:16px;accent-color:var(--primary)}
+.tbl-pager{padding:12px 16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px;background:#fff}
+.page-info{font-size:12px;color:var(--text3)}
+.page-btns{margin-left:auto;display:flex;gap:4px}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.bdot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.b-on{background:var(--success-bg);color:var(--success)}.b-on .bdot{background:var(--success)}
+.b-off{background:var(--bg);color:var(--text3)}.b-off .bdot{background:var(--text3)}
+.b-draft{background:var(--bg);color:var(--text3)}.b-draft .bdot{background:var(--text3)}
+.b-err{background:var(--danger-bg);color:var(--danger)}.b-err .bdot{background:var(--danger)}
+.b-warn{background:var(--warning-bg);color:var(--warning)}.b-warn .bdot{background:var(--warning)}
+.b-paid{background:var(--success-bg);color:var(--success)}.b-paid .bdot{background:var(--success)}
+.b-ship{background:#EFF6FF;color:var(--info)}.b-ship .bdot{background:var(--info)}
+.b-done{background:var(--success-bg);color:var(--success)}
+.b-new{background:var(--primary-bg);color:var(--primary)}.b-new .bdot{background:var(--primary)}
+.b-gold{background:#FFFBEB;color:#B45309;font-weight:700}
+.b-pend{background:var(--warning-bg);color:var(--warning)}.b-pend .bdot{background:var(--warning)}
+
+/* BUTTONS */
+.btn{padding:7px 16px;border-radius:var(--rsm);font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all .15s;display:inline-flex;align-items:center;gap:5px;font-family:inherit;white-space:nowrap;text-decoration:none}
+.btn svg{width:13px;height:13px}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-h)}
+.btn-outline{background:#fff;color:var(--text2);border:1px solid var(--border)}.btn-outline:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-bg)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-success{background:var(--success);color:#fff}
+.btn-sm{padding:5px 12px;font-size:11px}
+.btn-xs{padding:3px 9px;font-size:11px}
+
+/* FORMS */
+.form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.form-label{font-size:12px;font-weight:600;color:var(--text2)}
+.form-label.req::after{content:' *';color:var(--danger)}
+.fi{border:1.5px solid var(--border);border-radius:var(--rsm);padding:9px 12px;font-size:13px;color:var(--text);background:#fff;outline:none;transition:border-color .15s;font-family:inherit;width:100%}
+.fi:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(74,108,247,.1)}
+.fi::placeholder{color:var(--text3)}
+.fi-sel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238A93B2' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer}
+.form-hint{font-size:11px;color:var(--text3);margin-top:3px}
+.form-row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.fsect-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.g12{display:grid;grid-template-columns:1fr 2fr;gap:16px}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.g13{display:grid;grid-template-columns:1fr 3fr;gap:16px}
+.g31{display:grid;grid-template-columns:3fr 1fr;gap:16px}
+
+/* MISC */
+.mono{font-family:'Inter',monospace}
+.muted{color:var(--text3)}
+.c-danger{color:var(--danger)}
+.c-warning{color:var(--warning)}
+.c-success{color:var(--success)}
+.c-primary{color:var(--primary)}
+.fw7{font-weight:700}
+.fw6{font-weight:600}
+.stock-bar{height:5px;background:var(--bg);border-radius:3px;overflow:hidden}
+.stock-fill{height:100%;border-radius:3px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;background:var(--bg);border:1px solid var(--border);border-radius:20px;font-size:12px;color:var(--text2);cursor:pointer}
+.chip:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-bg)}
+.chip svg{width:12px;height:12px}
+.tag{background:var(--primary-bg);color:var(--primary);border:1px solid #C7D7FD;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.tag svg{width:11px;height:11px;cursor:pointer}
+.a-info{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:var(--r);font-size:13px;background:var(--primary-bg);color:#1E40AF;border:1px solid #BFDBFE;margin-bottom:16px}
+.a-warn{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:var(--r);font-size:13px;background:var(--warning-bg);color:#92400E;border:1px solid #FDE68A;margin-bottom:16px}
+.a-danger{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:var(--r);font-size:13px;background:var(--danger-bg);color:#991B1B;border:1px solid #FECACA;margin-bottom:16px}
+.a-info svg,.a-warn svg,.a-danger svg{width:16px;height:16px;flex-shrink:0;margin-top:1px}
+.upload-zone{border:2px dashed var(--border);border-radius:var(--rlg);padding:24px;text-align:center;cursor:pointer;transition:all .15s;background:var(--sidebar)}
+.upload-zone:hover{border-color:var(--primary);background:var(--primary-bg)}
+.upload-zone svg{width:28px;height:28px;margin-bottom:8px}
+.upload-zone p{font-size:12px;color:var(--text3)}
+.upload-zone span{color:var(--primary);font-weight:600}
+.rte-bar{border:1px solid var(--border);border-bottom:none;border-radius:var(--rsm) var(--rsm) 0 0;padding:6px 10px;background:var(--sidebar);display:flex;gap:4px;flex-wrap:wrap}
+.rte-btn{padding:4px 8px;border:1px solid var(--border);border-radius:4px;background:#fff;font-size:12px;color:var(--text2);cursor:pointer}
+.rte-btn:hover{border-color:var(--primary);color:var(--primary)}
+.rte-body{border:1px solid var(--border);border-radius:0 0 var(--rsm) var(--rsm);padding:12px;min-height:120px;background:#fff;font-size:13px;color:var(--text2);line-height:1.7}
+.sku-table{width:100%;border-collapse:collapse;font-size:12px}
+.sku-table th{background:var(--sidebar);padding:8px 10px;text-align:left;font-size:10px;font-weight:600;color:var(--text3);border:1px solid var(--border);text-transform:uppercase}
+.sku-table td{padding:7px 10px;border:1px solid var(--border-l)}
+.sku-inp{border:none;background:transparent;width:80px;font-size:12px;color:var(--text);padding:2px 4px;font-family:'Inter',monospace;outline:none}
+.sku-inp:focus{background:var(--primary-bg);border-radius:3px}
+.tl-wrap{display:flex;flex-direction:column}
+.tl-item{display:flex;gap:12px}
+.tl-dot-col{display:flex;flex-direction:column;align-items:center}
+.tl-dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1}
+.tl-dot svg{width:11px;height:11px}
+.tl-dot.done{background:var(--success)}
+.tl-dot.active{background:var(--primary);box-shadow:0 0 0 4px rgba(74,108,247,.15)}
+.tl-dot.idle{background:var(--bg);border:2px solid var(--border)}
+.tl-line{width:1px;flex:1;background:var(--border);margin:2px 0}
+.tl-body{padding-bottom:16px;flex:1;padding-top:1px}
+.tl-title{font-size:13px;font-weight:600;color:var(--text)}
+.tl-time{font-size:11px;color:var(--text3);font-family:'Inter',monospace}
+.tl-note{margin-top:4px;font-size:11px;color:var(--text2);background:var(--bg);padding:5px 10px;border-radius:5px;border-left:3px solid var(--primary)}
+.progress-track{height:5px;background:var(--bg);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px}
+.progress-meta{display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-top:4px;font-family:'Inter',monospace}
+.coupon-card{border:1.5px dashed var(--border);border-radius:var(--rlg);padding:14px 16px;background:#fff;position:relative}
+.coupon-code{font-family:'Inter',monospace;font-size:17px;font-weight:700;color:var(--primary);letter-spacing:2px;margin-bottom:2px}
+.coupon-desc{font-size:12px;color:var(--text3)}
+.coupon-meta{display:flex;gap:16px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);flex-wrap:wrap;align-items:center}
+.coupon-meta-item .label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+.coupon-meta-item .val{font-size:12px;font-weight:600;color:var(--text);font-family:'Inter',monospace}
+.toggle{width:40px;height:22px;border-radius:11px;background:var(--border);position:relative;cursor:pointer;flex-shrink:0;transition:background .2s}
+.toggle.on{background:var(--primary)}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.toggle.on::after{left:21px}
+.stat-bar{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-l)}
+.stat-bar:last-child{border-bottom:none}
+.stat-bar-label{font-size:13px;color:var(--text2);min-width:100px}
+.stat-bar-track{flex:1;height:6px;background:var(--bg);border-radius:3px;overflow:hidden}
+.stat-bar-fill{height:100%;border-radius:3px}
+.stat-bar-val{font-size:12px;font-weight:700;font-family:'Inter',monospace;min-width:36px;text-align:right}
+</style>
+</head>
+<body>
+<div class="admin-layout">
+<aside class="sidebar">
+<div class="sb-logo"><div class="sb-logo-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" style="width:18px;height:18px;"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+</div><div><div class="sb-logo-text">ShopAdmin</div><div class="sb-logo-sub">商店後台</div></div></div>
+<div class="sb-body">
+<a class="sb-item" href="01-dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:17px;height:17px;flex-shrink:0;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 22V12h6v10" stroke-linecap="round" stroke-linejoin="round"/></svg>Dashboard</a>
+<div class="sb-group">Management</div>
+<a class="sb-item" href="02-products.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:17px;height:17px;flex-shrink:0;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke-linecap="round" stroke-linejoin="round"/></svg>商品管理</a>
+<a class="sb-item" href="03-orders.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:17px;height:17px;flex-shrink:0;"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2 M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2 M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2 M9 14l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>訂單管理<span class="sb-badge">12</span></a>
+<a class="sb-item" href="04-inventory.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:17px;height:17px;flex-shrink:0;"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke-linecap="round" stroke-linejoin="round"/></svg>庫存管理</a>
+<div class="sb-group">Marketing</div>
+<a class="sb-item" href="05-coupons.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:17px;height:17px;flex-shrink:0;"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z M7 7h.01" stroke-linecap="round" stroke-linejoin="round"/></svg>優惠碼</a>
+<a class="sb-item" href="06-promotions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:17px;height:17px;flex-shrink:0;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>促銷活動</a>
+<div class="sb-group">Content</div>
+<a class="sb-item" href="07-blog.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:17px;height:17px;flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M16 13H8 M16 17H8 M10 9H8" stroke-linecap="round" stroke-linejoin="round"/></svg>部落格文章</a>
+<a class="sb-item active" href="08-banners.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:17px;height:17px;flex-shrink:0;"><path d="M3 3h18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M8.5 8.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z M21 15l-5-5L5 21" stroke-linecap="round" stroke-linejoin="round"/></svg>橫幅 Banner</a>
+<a class="sb-item" href="09-pages.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:17px;height:17px;flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M16 13H8 M12 17H8" stroke-linecap="round" stroke-linejoin="round"/></svg>靜態頁面</a>
+</div>
+<div class="sb-footer"><div class="sb-avatar">A</div>
+<div><div class="sb-uname">Admin</div><div class="sb-urole">超級管理員</div></div></div>
+</aside>
+<div class="main-area">
+<div class="topbar">
+  <div class="topbar-trial"><b>方案剩餘 29 天</b>&nbsp;·&nbsp;前往續約</div>
+  <div class="topbar-divider"></div>
+  <button class="topbar-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>前往商店
+  </button>
+  <div class="topbar-right">
+    <div class="topbar-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <div class="notif-dot"></div>
+    </div>
+    <div class="topbar-user">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Admin
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </div>
+</div>
+<div class="content">
+
+<div class="page-header">
+  <div><div class="page-title">橫幅 Banner 管理</div><div class="page-sub">管理首頁輪播橫幅、分類頁 Banner 及活動廣告圖</div></div>
+  <button class="btn btn-primary" onclick="document.getElementById('banner-form').style.display='block';document.getElementById('banner-list').style.display='none';">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>新增 Banner
+  </button>
+</div>
+
+<div id="banner-list">
+  <!-- 首頁輪播 -->
+  <div class="card" style="margin-bottom:16px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+      <div>
+        <div style="font-size:15px;font-weight:700;">首頁輪播 Banner</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:2px;">建議尺寸 1920×600px · 最多 5 張</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:12px;color:var(--text3);">自動播放</span>
+        <div class="toggle on"></div>
+        <span style="font-size:12px;color:var(--text3);">5 秒</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <!-- Banner 1 -->
+      <div style="display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--border);border-radius:var(--r);background:var(--sidebar);">
+        <div style="cursor:grab;color:var(--text3);font-size:18px;padding:0 4px;">&#8942;&#8942;</div>
+        <div style="width:120px;height:44px;border-radius:6px;background:linear-gradient(135deg,#E8D5C4,#C9883A);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;color:rgba(255,255,255,0.9);font-weight:600;">春夏新品上市</div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:600;">春夏新品上市 — 主視覺</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px;">連結：/collections/spring-summer · 開啟新視窗：否</div>
+        </div>
+        <span class="badge b-on"><span class="bdot"></span>顯示中</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-outline btn-xs" onclick="document.getElementById('banner-form').style.display='block';document.getElementById('banner-list').style.display='none';">編輯</button>
+          <button class="btn btn-outline btn-xs">隱藏</button>
+          <button class="btn btn-outline btn-xs" style="color:var(--danger);border-color:var(--danger);">刪除</button>
+        </div>
+      </div>
+      <!-- Banner 2 -->
+      <div style="display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--border);border-radius:var(--r);background:var(--sidebar);">
+        <div style="cursor:grab;color:var(--text3);font-size:18px;padding:0 4px;">&#8942;&#8942;</div>
+        <div style="width:120px;height:44px;border-radius:6px;background:linear-gradient(135deg,#C7D7FD,#4A6CF7);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;color:rgba(255,255,255,0.9);font-weight:600;">夏日大促 SALE</div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:600;">夏日大促 SALE — 活動橫幅</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px;">連結：/collections/sale · 開啟新視窗：否</div>
+        </div>
+        <span class="badge b-on"><span class="bdot"></span>顯示中</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-outline btn-xs">編輯</button>
+          <button class="btn btn-outline btn-xs">隱藏</button>
+          <button class="btn btn-outline btn-xs" style="color:var(--danger);border-color:var(--danger);">刪除</button>
+        </div>
+      </div>
+      <!-- Banner 3 hidden -->
+      <div style="display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--border);border-radius:var(--r);background:#fff;opacity:0.6;">
+        <div style="cursor:grab;color:var(--text3);font-size:18px;padding:0 4px;">&#8942;&#8942;</div>
+        <div style="width:120px;height:44px;border-radius:6px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px dashed var(--border);font-size:10px;color:var(--text3);">（隱藏中）</div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:600;color:var(--text3);">品牌故事橫幅</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px;">連結：/pages/about</div>
+        </div>
+        <span class="badge b-off"><span class="bdot"></span>已隱藏</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-outline btn-xs">編輯</button>
+          <button class="btn btn-success btn-xs">啟用</button>
+          <button class="btn btn-outline btn-xs" style="color:var(--danger);border-color:var(--danger);">刪除</button>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+      <button class="btn btn-outline btn-sm" onclick="document.getElementById('banner-form').style.display='block';document.getElementById('banner-list').style.display='none';"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>新增輪播圖（2/5）</button>
+    </div>
+  </div>
+
+  <!-- 分類頁 Banner -->
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+      <div>
+        <div style="font-size:15px;font-weight:700;">分類頁 Banner</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:2px;">各商品分類的頂部橫幅圖片</div>
+      </div>
+      <button class="btn btn-outline btn-sm">管理分類</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+      <div style="border:1px solid var(--border);border-radius:var(--r);overflow:hidden;">
+        <div style="height:80px;background:linear-gradient(135deg,#F3E8FF,#A855F7);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;">女裝</div>
+        <div style="padding:10px;display:flex;align-items:center;justify-content:space-between;">
+          <span class="badge b-on"><span class="bdot"></span>已設定</span>
+          <button class="btn btn-outline btn-xs">更換</button>
+        </div>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:var(--r);overflow:hidden;">
+        <div style="height:80px;background:linear-gradient(135deg,#E0F2FE,#0284C7);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;">男裝</div>
+        <div style="padding:10px;display:flex;align-items:center;justify-content:space-between;">
+          <span class="badge b-on"><span class="bdot"></span>已設定</span>
+          <button class="btn btn-outline btn-xs">更換</button>
+        </div>
+      </div>
+      <div style="border:1px dashed var(--border);border-radius:var(--r);overflow:hidden;">
+        <div style="height:80px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;cursor:pointer;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" style="width:20px;height:20px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <div style="font-size:11px;color:var(--text3);">配件（未設定）</div>
+        </div>
+        <div style="padding:10px;display:flex;align-items:center;justify-content:space-between;">
+          <span class="badge b-draft"><span class="bdot"></span>未設定</span>
+          <button class="btn btn-primary btn-xs">上傳</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BANNER FORM -->
+<div id="banner-form" style="display:none;">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+    <button class="btn btn-outline btn-sm" onclick="document.getElementById('banner-form').style.display='none';document.getElementById('banner-list').style.display='block';"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;"><polyline points="15 18 9 12 15 6"/></svg>返回列表</button>
+    <div style="font-size:16px;font-weight:700;">新增 / 編輯 Banner</div>
+  </div>
+  <div class="g21" style="align-items:start;">
+    <div class="card">
+      <div class="fsect-title">Banner 圖片</div>
+      <div class="upload-zone" style="margin-bottom:12px;min-height:140px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <p>拖曳至此或<span>點擊上傳</span><br><span style="font-size:10px;">建議尺寸 1920×600px，JPG/PNG，最大 5MB</span></p>
+      </div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:16px;">圖片上傳後可裁切、調整焦點</div>
+      <div class="fsect-title">連結設定</div>
+      <div class="form-group"><label class="form-label">點擊連結網址</label><input class="fi" placeholder="https://yourshop.com/collections/sale"></div>
+      <div class="form-group" style="margin-bottom:0;"><label class="form-label">行動呼籲文字 (CTA)</label><input class="fi" placeholder="例：立即選購 / 了解更多"></div>
+    </div>
+    <div class="card">
+      <div class="form-group"><label class="form-label">Banner 名稱（內部用）</label><input class="fi" placeholder="春夏主視覺"></div>
+      <div class="form-group"><label class="form-label">放置位置</label><select class="fi fi-sel"><option>首頁輪播</option><option>女裝分類頁</option><option>男裝分類頁</option><option>配件分類頁</option></select></div>
+      <div class="form-group"><label class="form-label">排列順序</label><input class="fi" type="number" value="1"><div class="form-hint">數字越小越先顯示</div></div>
+      <div class="form-group"><label class="form-label">排程顯示</label><input class="fi" type="datetime-local"><div class="form-hint">留空表示立即顯示</div></div>
+      <div class="form-group" style="margin-bottom:16px;"><label class="form-label">排程結束</label><input class="fi" type="datetime-local"><div class="form-hint">留空表示永久顯示</div></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--sidebar);border-radius:var(--r);margin-bottom:16px;">
+        <div><div style="font-size:13px;font-weight:500;">立即顯示</div><div style="font-size:11px;color:var(--text3);">儲存後在前台顯示</div></div>
+        <div class="toggle on"></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:8px;">儲存 Banner</button>
+      <button class="btn btn-outline" style="width:100%;justify-content:center;" onclick="document.getElementById('banner-form').style.display='none';document.getElementById('banner-list').style.display='block';">取消</button>
+    </div>
+  </div>
+</div>
+
+</div></div></div>
+</body></html>
